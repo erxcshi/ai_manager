@@ -1,15 +1,22 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
 @app.route('/')
-def hello():
-    return 'Hello World!'
+def home():
+    return 'shit works'
 
-@app.route('/health')
-def health():
-    return 'OK'
+
+@app.route('/webhook', methods=["POST"])
+def webhook(): 
+    payload = request.json
+    print("Received payload:", payload)
+    return {
+        "status": "success", 
+        "message": "Webhook received",
+        "received_payload": payload
+    }, 200
+
 
 if __name__ == '__main__':
-    print('Starting Flask server...')
     app.run(debug=True, port=5000)
