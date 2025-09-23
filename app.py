@@ -4,11 +4,20 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return 'shit works'
+    return 'lets see if this works'
 
 
-@app.route('/webhook', methods=["POST"])
+@app.route('/webhook', methods=["GET", "POST"])
 def webhook(): 
+    if request.method == "GET":
+        # GitHub might send GET requests for webhook verification
+        return {
+            "status": "ok",
+            "message": "Webhook endpoint is active",
+            "method": "GET"
+        }, 200
+    
+    # Handle POST requests (actual webhook data)
     payload = request.json
     print("Received payload:", payload)
     return {
